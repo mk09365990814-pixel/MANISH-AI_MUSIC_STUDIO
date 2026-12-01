@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>MANISH AI STUDIO ULTRA — Manual, Auto & Prompt DAW</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #121622;
+      --card2: #181e2e;
+      --border: #283149;
+      --orange: #ff6a00;
+      --cyan: #00d4ff;
+      --green: #22c55e;
+      --purple: #a855f7;
+      --text: #f5f7fc;
+      --muted: #98a4c0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .top {
+      background: linear-gradient(135deg, #161b2b, #0e121c);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .top h1 { margin: 0; font-size: 19px; color: var(--orange); }
+    .top p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.35);
+      color: var(--green);
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 780px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--orange);
+    }
+    button.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
+    button.cyan { background: #0284c7; }
+    button.purple { background: #7e22ce; }
+    button.green { background: #15803d; }
+    button.active { outline: 2px solid var(--cyan); background: #22304d; }
+    input[type="text"], input[type="file"], select {
+      width: 100%;
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--orange); }
+    .meter {
+      height: 12px;
+      background: #0b0e16;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .meter > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+      transition: width 0.06s linear;
+    }
+    .seq {
+      display: grid;
+      grid-template-columns: 56px repeat(8, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .tname { font-size: 11px; font-weight: 700; color: var(--muted); display: flex; align-items: center; }
+    .step {
+      height: 26px;
+      padding: 0;
+      border-radius: 5px;
+      background: #0d111a;
+      border: 1px solid #263048;
+    }
+    .step.on { background: var(--orange); border-color: #ff984f; }
+    .step.now { outline: 2px solid var(--cyan); }
+    .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .key { padding: 13px 2px; background: #1e263b; border: 1px solid #354366; border-radius: 8px; font-size: 11px; }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+      padding: 8px 10px;
+      border-radius: 9px;
+      word-break: break-word;
+    }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>🎛️ MANISH AI STUDIO ULTRA</h1>
+        <p>Manual Controls + Auto Master + Prompt AI Engine • Drums • Dark Piano • 100% Owner</p>
+      </div>
+      <div class="pill">UNLIMITED • FREE • YOUR OWNERSHIP</div>
+    </div>
+
+    <div class="grid two">
+      <!-- Track & Export -->
+      <div class="card">
+        <h2>1. Track, Auto Master & Export</h2>
+        <div class="box">
+          <div class="lbl"><span>Vocal / Beat / Song लोड करें (MP3/WAV)</span></div>
+          <input type="file" id="audioFile" accept="audio/*" />
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <button id="playBtn">▶ Play</button>
+          <button id="pauseBtn" class="sec">⏸ Pause</button>
+          <button id="stopBtn" class="sec">⏹ Stop</button>
+          <button id="autoMasterBtn" class="green">⚡ Auto Balance</button>
+        </div>
+        <div class="row">
+          <button id="recBtn" class="purple">⏺ Record Mix (WAV)</button>
+          <button id="stopRecBtn" class="sec" disabled>⏹ Save WAV</button>
+        </div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="status" id="status">स्टेटस: तैयार — हाथ से चलाएं, Auto दबाएं या Prompt लिखें।</div>
+      </div>
+
+      <!-- Prompt AI Engine -->
+      <div class="card">
+        <h2>2. Prompt AI Mixing & Mastering</h2>
+        <div class="box">
+          <div class="lbl"><span>अपना प्रॉम्प्ट लिखें (100% आपके कंट्रोल में)</span></div>
+          <input type="text" id="promptInput" placeholder="उदा: heavy hip hop 808, dark piano, crisp vocal, loud master" />
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <button id="runPromptBtn" class="cyan">✨ Prompt से Mix/Master करें</button>
+          <button id="copyPromptBtn" class="sec">📋 Prompt Copy</button>
+        </div>
+        <div class="row">
+          <button class="sec preset-btn" data-p="heavy hip hop punch, tight bass, crisp vocal, loud master">Hip-Hop Punch</button>
+          <button class="sec preset-btn" data-p="dark piano & 808 trap mood, deep reverb, moody master">Dark Piano Trap</button>
+          <button class="sec preset-btn" data-p="clear vocal presence, warm air, clean space, balanced master">Vocal Pro</button>
+        </div>
+        <div class="hint">Keywords जो AI समझता है: hip hop, dark, piano, 808, vocal, clear, warm, reverb, delay, loud, master, dry</div>
+      </div>
+    </div>
+
+    <!-- Manual Mixing & Mastering Console -->
+    <div class="card" style="margin-top:12px;">
+      <h2>3. Manual Mixing & Mastering Console (हाथ से पूरा कंट्रोल)</h2>
+      <div class="grid two">
+        <div>
+          <div class="box"><div class="lbl"><span>Master Volume</span><span id="v_vol">100%</span></div><input type="range" id="vol" min="0" max="1.5" step="0.01" value="1" /></div>
+          <div class="box"><div class="lbl"><span>Sub / Bass (120Hz)</span><span id="v_bass">0 dB</span></div><input type="range" id="bass" min="-12" max="18" step="0.5" value="0" /></div>
+          <div class="box"><div class="lbl"><span>Low-Mid / Body (350Hz)</span><span id="v_lowmid">0 dB</span></div><input type="range" id="lowmid" min="-10" max="10" step="0.5" value="0" /></div>
+          <div class="box"><div class="lbl"><span>Vocal Presence (2kHz)</span><span id="v_mid">0 dB</span></div><input type="range" id="mid" min="-10" max="12" step="0.5" value="0" /></div>
+          <div class="box"><div class="lbl"><span>High / Air (5kHz)</span><span id="v_treble">0 dB</span></div><input type="range" id="treble" min="-12" max="14" step="0.5" value="0" /></div>
+        </div>
+        <div>
+          <div class="box"><div class="lbl"><span>Saturation / Analog Drive</span><span id="v_drive">10%</span></div><input type="range" id="drive" min="0" max="1" step="0.01" value="0.1" /></div>
+          <div class="box"><div class="lbl"><span>Stereo Pan (L / R)</span><span id="v_pan">Center</span></div><input type="range" id="pan" min="-1" max="1" step="0.05" value="0" /></div>
+          <div class="box"><div class="lbl"><span>Delay / Echo</span><span id="v_delay">10%</span></div><input type="range" id="delay" min="0" max="0.8" step="0.01" value="0.1" /></div>
+          <div class="box"><div class="lbl"><span>Reverb / Hall</span><span id="v_rev">20%</span></div><input type="range" id="rev" min="0" max="1" step="0.01" value="0.2" /></div>
+          <div class="box"><div class="lbl"><span>Mastering Limiter Ceiling</span><span id="v_lim">-1.5 dB</span></div><input type="range" id="lim" min="-6" max="-0.2" step="0.1" value="-1.5" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drums & Dark Piano -->
+    <div class="grid two" style="margin-top:12px;">
+      <div class="card">
+        <h2>4. Hip-Hop Drums (Manual + Auto Beat)</h2>
+        <div class="row" style="margin-bottom:8px;">
+          <button id="drumBtn">🥁 Drums Start</button>
+          <button id="hhBeatBtn" class="sec">Hip-Hop Beat</button>
+          <button id="trapBeatBtn" class="sec">Dark Trap Beat</button>
+          <button id="clrBeatBtn" class="sec">Clear</button>
+        </div>
+        <div class="box">
+          <div class="lbl"><span>Tempo (BPM)</span><span id="v_bpm">94 BPM</span></div>
+          <input type="range" id="bpm" min="70" max="165" step="1" value="94" />
+        </div>
+        <div id="drumUi"></div>
+      </div>
+
+      <div class="card">
+        <h2>5. Dark Piano Synth & Chords</h2>
+        <div class="row" style="margin-bottom:8px;">
+          <button id="c1Btn" class="sec">Cm Dark</button>
+          <button id="c2Btn" class="sec">Ab Maj7</button>
+          <button id="c3Btn" class="sec">G7 Dark</button>
+          <button id="pianoLoopBtn" class="purple">🎹 Auto Dark Loop</button>
+        </div>
+        <div class="keys" id="keysUi"></div>
+        <div class="hint">हाथ से किसी भी की (Key) या कॉर्ड को दबाएं, या Auto Dark Loop चलाएं।</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let ctx, bassN, lowMidN, midN, trebleN, driveN, panN, dryG, delayN, delayG, revN, revG, masterG, limiterN, analyserN, recDest;
+    let audioEl, mediaSrc, recorder, recChunks = [];
+    let ready = false;
+
+    const dLabels = ["Kick", "Snare", "Hat", "808"];
+    const dFreqs = [110, 220, 8200, 54];
+    let pat = [
+      [1, 0, 0, 1, 1, 0, 1, 0],
+      [0, 0, 1, 0, 0, 0, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 1, 0, 0, 1]
+    ];
+    let drumLoop = null, stepIdx = 0, pianoLoop = null, pianoStep = 0;
+
+    const statusEl = document.getElementById("status");
+    const setStatus = (m) => { statusEl.textContent = "स्टेटस: " + m; };
+
+    function impulseBuf(c, sec = 2.1, dec = 2.6) {
+      const len = Math.floor(c.sampleRate * sec);
+      const b = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const arr = b.getChannelData(ch);
+        for (let i = 0; i < len; i++) arr[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, dec);
+      }
+      return b;
+    }
+
+    function driveCurve(amt) {
+      const k = amt * 130, n = 44100, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function ensureAudio() {
+      if (ready) {
+        if (ctx.state === "suspended") ctx.resume();
+        return;
+      }
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      bassN = ctx.createBiquadFilter(); bassN.type = "lowshelf"; bassN.frequency.value = 120;
+      lowMidN = ctx.createBiquadFilter(); lowMidN.type = "peaking"; lowMidN.frequency.value = 350; lowMidN.Q.value = 1.0;
+      midN = ctx.createBiquadFilter(); midN.type = "peaking"; midN.frequency.value = 2000; midN.Q.value = 1.2;
+      trebleN = ctx.createBiquadFilter(); trebleN.type = "highshelf"; trebleN.frequency.value = 5000;
+
+      driveN = ctx.createWaveShaper(); driveN.curve = driveCurve(0.1);
+      panN = ctx.createStereoPanner();
+      dryG = ctx.createGain();
+      delayN = ctx.createDelay(1.0); delayN.delayTime.value = 0.27;
+      delayG = ctx.createGain();
+      revN = ctx.createConvolver(); revN.buffer = impulseBuf(ctx);
+      revG = ctx.createGain();
+
+      masterG = ctx.createGain();
+      limiterN = ctx.createDynamicsCompressor();
+      limiterN.knee.value = 8; limiterN.ratio.value = 14; limiterN.attack.value = 0.003; limiterN.release.value = 0.2;
+
+      analyserN = ctx.createAnalyser(); analyserN.fftSize = 256;
+      recDest = ctx.createMediaStreamDestination();
+
+      bassN.connect(lowMidN);
+      lowMidN.connect(midN);
+      midN.connect(trebleN);
+      trebleN.connect(driveN);
+      driveN.connect(panN);
+
+      panN.connect(dryG); dryG.connect(masterG);
+      panN.connect(delayN); delayN.connect(delayG); delayG.connect(masterG);
+      panN.connect(revN); revN.connect(revG); revG.connect(masterG);
+
+      masterG.connect(limiterN);
+      limiterN.connect(analyserN);
+      limiterN.connect(ctx.destination);
+      limiterN.connect(recDest);
+
+      ready = true;
+      applyUItoDSP();
+      requestAnimationFrame(meterLoop);
+    }
+
+    const ids = ["vol", "bass", "lowmid", "mid", "treble", "drive", "pan", "delay", "rev", "lim", "bpm"];
+    function applyUItoDSP() {
+      const vol = parseFloat(document.getElementById("vol").value);
+      const bass = parseFloat(document.getElementById("bass").value);
+      const lowmid = parseFloat(document.getElementById("lowmid").value);
+      const mid = parseFloat(document.getElementById("mid").value);
+      const treble = parseFloat(document.getElementById("treble").value);
+      const drive = parseFloat(document.getElementById("drive").value);
+      const pan = parseFloat(document.getElementById("pan").value);
+      const delay = parseFloat(document.getElementById("delay").value);
+      const rev = parseFloat(document.getElementById("rev").value);
+      const lim = parseFloat(document.getElementById("lim").value);
+      const bpm = parseInt(document.getElementById("bpm").value, 10);
+
+      document.getElementById("v_vol").textContent = Math.round(vol * 100) + "%";
+      document.getElementById("v_bass").textContent = bass + " dB";
+      document.getElementById("v_lowmid").textContent = lowmid + " dB";
+      document.getElementById("v_mid").textContent = mid + " dB";
+      document.getElementById("v_treble").textContent = treble + " dB";
+      document.getElementById("v_drive").textContent = Math.round(drive * 100) + "%";
+      document.getElementById("v_pan").textContent = pan === 0 ? "Center" : (pan < 0 ? `L ${Math.round(Math.abs(pan)*100)}%` : `R ${Math.round(pan*100)}%`);
+      document.getElementById("v_delay").textContent = Math.round(delay * 100) + "%";
+      document.getElementById("v_rev").textContent = Math.round(rev * 100) + "%";
+      document.getElementById("v_lim").textContent = lim + " dB";
+      document.getElementById("v_bpm").textContent = bpm + " BPM";
+
+      if (!ready) return;
+      masterG.gain.value = vol;
+      bassN.gain.value = bass;
+      lowMidN.gain.value = lowmid;
+      midN.gain.value = mid;
+      trebleN.gain.value = treble;
+      driveN.curve = driveCurve(drive);
+      panN.pan.value = pan;
+      delayG.gain.value = delay;
+      revG.gain.value = rev;
+      dryG.gain.value = Math.max(0.45, 1 - rev * 0.35);
+      limiterN.threshold.value = lim;
+    }
+
+    function setParams(obj) {
+      Object.entries(obj).forEach(([k, v]) => {
+        if (document.getElementById(k)) document.getElementById(k).value = v;
+      });
+      applyUItoDSP();
+    }
+
+    // Prompt AI Engine (Unlimited Local Prompt Interpreter)
+    function runPrompt(rawText) {
+      ensureAudio();
+      const t = (rawText || "").toLowerCase();
+      let p = { bass: 3, lowmid: 0, mid: 2, treble: 2.5, drive: 0.16, pan: 0, delay: 0.12, rev: 0.22, lim: -1.2, bpm: 94 };
+
+      if (t.includes("hip") || t.includes("rap") || t.includes("punch") || t.includes("808")) {
+        p.bass = 8; p.lowmid = -1; p.mid = 2.5; p.treble = 3.5; p.drive = 0.24; p.lim = -1.0; p.bpm = 94;
+      }
+      if (t.includes("dark") || t.includes("piano") || t.includes("trap") || t.includes("mood")) {
+        p.bass = 8.5; p.lowmid = -1.5; p.mid = -1; p.treble = 1.5; p.drive = 0.3; p.rev = 0.45; p.delay = 0.24; p.bpm = 136;
+      }
+      if (t.includes("vocal") || t.includes("clear") || t.includes("voice") || t.includes("air")) {
+        p.bass = 1; p.lowmid = -1; p.mid = 5.5; p.treble = 4.5; p.drive = 0.12; p.rev = 0.25; p.lim = -1.4;
+      }
+      if (t.includes("warm") || t.includes("analog")) {
+        p.bass += 2; p.lowmid += 1.5; p.drive = Math.max(p.drive, 0.28); p.treble -= 1;
+      }
+      if (t.includes("loud") || t.includes("master") || t.includes("radio")) {
+        p.lim = -0.6; p.bass = Math.max(p.bass, 5); p.treble = Math.max(p.treble, 3);
+      }
+      if (t.includes("dry")) { p.rev = 0.02; p.delay = 0.02; }
+
+      setParams(p);
+      setStatus("Prompt AI लागू हुआ: " + (rawText || "Auto Pro Mix"));
+    }
+
+    document.getElementById("runPromptBtn").addEventListener("click", () => {
+      runPrompt(document.getElementById("promptInput").value);
+    });
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("promptInput").value = btn.dataset.p;
+        runPrompt(btn.dataset.p);
+      });
+    });
+    document.getElementById("copyPromptBtn").addEventListener("click", () => {
+      const val = document.getElementById("promptInput").value.trim();
+      if (!val) return setStatus("पहले कोई प्रॉम्प्ट लिखें।");
+      navigator.clipboard?.writeText(val);
+      setStatus("प्रॉम्प्ट कॉपी हो गया: " + val);
+    });
+
+    // Auto Balance Button
+    document.getElementById("autoMasterBtn").addEventListener("click", () => {
+      ensureAudio();
+      setParams({ vol: 1.05, bass: 4.5, lowmid: -0.5, mid: 3, treble: 3, drive: 0.18, pan: 0, delay: 0.14, rev: 0.22, lim: -1.0 });
+      setStatus("Auto Balance & Mastering लागू हो गया।");
+    });
+
+    // File & Transport
+    document.getElementById("audioFile").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      ensureAudio();
+      if (!audioEl) {
+        audioEl = new Audio();
+        mediaSrc = ctx.createMediaElementSource(audioEl);
+        mediaSrc.connect(bassN);
+      }
+      audioEl.src = URL.createObjectURL(f);
+      setStatus("ऑडियो लोड हुआ: " + f.name);
+    });
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (!audioEl || !audioEl.src) return setStatus("पहले कोई ऑडियो फाइल चुनें या Drums/Piano बजाएं।");
+      ensureAudio();
+      audioEl.play();
+      setStatus("ट्रैक प्ले हो रहा है...");
+    });
+    document.getElementById("pauseBtn").addEventListener("click", () => { if (audioEl) { audioEl.pause(); setStatus("पॉज़ किया गया।"); } });
+    document.getElementById("stopBtn").addEventListener("click", () => { if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; setStatus("रोका गया।"); } });
+
+    // WAV Recording
+    document.getElementById("recBtn").addEventListener("click", () => {
+      ensureAudio();
+      recChunks = [];
+      recorder = new MediaRecorder(recDest.stream);
+      recorder.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(recChunks, { type: "audio/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "MANISH_AI_STUDIO_MIX.webm";
+        a.click();
+        setStatus("मिक्स/मास्टर ऑडियो डाउनलोड के लिए तैयार है।");
+      };
+      recorder.start();
+      document.getElementById("recBtn").disabled = true;
+      document.getElementById("stopRecBtn").disabled = false;
+      setStatus("रिकॉर्डिंग चालू है... पूरा होने पर Save WAV दबाएं।");
+    });
+
+    document.getElementById("stopRecBtn").addEventListener("click", () => {
+      if (recorder && recorder.state !== "inactive") recorder.stop();
+      document.getElementById("recBtn").disabled = false;
+      document.getElementById("stopRecBtn").disabled = true;
+    });
+
+    // Drums
+    function hitDrum(idx) {
+      ensureAudio();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      if (idx === 0 || idx === 3) {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(idx === 3 ? 82 : 140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(dFreqs[idx], ctx.currentTime + 0.16);
+        g.gain.setValueAtTime(idx === 3 ? 0.65 : 0.5, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (idx === 3 ? 0.35 : 0.2));
+      } else if (idx === 1) {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(240, ctx.currentTime);
+        g.gain.setValueAtTime(0.3, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+      } else {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(dFreqs[idx], ctx.currentTime);
+        g.gain.setValueAtTime(0.11, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      }
+      osc.connect(g); g.connect(bassN);
+      osc.start(); osc.stop(ctx.currentTime + 0.38);
+    }
+
+    function drawDrums() {
+      const ui = document.getElementById("drumUi");
+      ui.innerHTML = "";
+      dLabels.forEach((lbl, r) => {
+        const row = document.createElement("div");
+        row.className = "seq";
+        const t = document.createElement("div");
+        t.className = "tname"; t.textContent = lbl;
+        row.appendChild(t);
+        for (let c = 0; c < 8; c++) {
+          const b = document.createElement("button");
+          b.className = "step" + (pat[r][c] ? " on" : "") + (drumLoop && stepIdx === c ? " now" : "");
+          b.addEventListener("click", () => { pat[r][c] = pat[r][c] ? 0 : 1; drawDrums(); });
+          row.appendChild(b);
+        }
+        ui.appendChild(row);
+      });
+    }
+
+    function startDrums() {
+      ensureAudio();
+      stopDrums();
+      const bpm = parseInt(document.getElementById("bpm").value, 10);
+      drumLoop = setInterval(() => {
+        for (let r = 0; r < 4; r++) if (pat[r][stepIdx]) hitDrum(r);
+        drawDrums();
+        stepIdx = (stepIdx + 1) % 8;
+      }, (60 / bpm / 2) * 1000);
+      document.getElementById("drumBtn").textContent = "⏹ Stop Drums";
+      setStatus("Drums चल रहे हैं...");
+    }
+
+    function stopDrums() {
+      if (drumLoop) { clearInterval(drumLoop); drumLoop = null; }
+      stepIdx = 0;
+      document.getElementById("drumBtn").textContent = "🥁 Drums Start";
+      drawDrums();
+    }
+
+    document.getElementById("drumBtn").addEventListener("click", () => drumLoop ? stopDrums() : startDrums());
+    document.getElementById("hhBeatBtn").addEventListener("click", () => {
+      pat = [[1,0,0,1,1,0,1,0],[0,0,1,0,0,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,1]];
+      drawDrums(); setStatus("Hip-Hop Beat लोड हुआ।");
+    });
+    document.getElementById("trapBeatBtn").addEventListener("click", () => {
+      pat = [[1,0,0,0,1,0,0,1],[0,0,0,0,1,0,0,0],[1,1,1,1,1,1,1,1],[1,0,1,0,0,0,1,0]];
+      drawDrums(); setStatus("Dark Trap Beat लोड हुआ।");
+    });
+    document.getElementById("clrBeatBtn").addEventListener("click", () => {
+      pat = pat.map(r => r.map(() => 0)); drawDrums(); setStatus("Drums साफ किए गए।");
+    });
+
+    // Dark Piano
+    const notes = [
+      { n: "C3", f: 130.81 }, { n: "D3", f: 146.83 }, { n: "Eb3", f: 155.56 },
+      { n: "F3", f: 174.61 }, { n: "G3", f: 196.00 }, { n: "Ab3", f: 207.65 }, { n: "Bb3", f: 233.08 }
+    ];
+    function playNote(freq, dur = 0.65, amp = 0.22) {
+      ensureAudio();
+      const osc = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      osc.type = "triangle"; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      lp.type = "lowpass"; lp.frequency.setValueAtTime(920, ctx.currentTime);
+      g.gain.setValueAtTime(amp, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(lp); lp.connect(g); g.connect(bassN);
+      osc.start(); osc.stop(ctx.currentTime + dur + 0.05);
+    }
+    function playChord(fs) { fs.forEach(f => playNote(f, 1.1, 0.15)); }
+
+    const keysUi = document.getElementById("keysUi");
+    notes.forEach(k => {
+      const b = document.createElement("button");
+      b.className = "key"; b.textContent = k.n;
+      b.addEventListener("click", () => playNote(k.f));
+      keysUi.appendChild(b);
+    });
+    document.getElementById("c1Btn").addEventListener("click", () => playChord([130.81, 155.56, 196.00]));
+    document.getElementById("c2Btn").addEventListener("click", () => playChord([207.65, 261.63, 311.13]));
+    document.getElementById("c3Btn").addEventListener("click", () => playChord([196.00, 246.94, 293.66]));
+
+    const darkSeq = [[130.81,155.56,196.00], [207.65,261.63,311.13], [174.61,207.65,261.63], [196.00,246.94,293.66]];
+    document.getElementById("pianoLoopBtn").addEventListener("click", () => {
+      if (pianoLoop) {
+        clearInterval(pianoLoop); pianoLoop = null;
+        document.getElementById("pianoLoopBtn").textContent = "🎹 Auto Dark Loop";
+        setStatus("Dark Piano Loop बंद किया गया।");
+      } else {
+        ensureAudio();
+        pianoStep = 0;
+        playChord(darkSeq[0]);
+        pianoLoop = setInterval(() => {
+          pianoStep = (pianoStep + 1) % darkSeq.length;
+          playChord(darkSeq[pianoStep]);
+        }, 1200);
+        document.getElementById("pianoLoopBtn").textContent = "⏹ Stop Piano Loop";
+        setStatus("Auto Dark Piano Loop चल रहा है...");
+      }
+    });
+
+    ids.forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        applyUItoDSP();
+        if (id === "bpm" && drumLoop) startDrums();
+      });
+    });
+
+    function meterLoop() {
+      if (analyserN) {
+        const arr = new Uint8Array(analyserN.frequencyBinCount);
+        analyserN.getByteFrequencyData(arr);
+        let sum = 0;
+        for (let i = 0; i < arr.length; i++) sum += arr[i];
+        document.getElementById("meterFill").style.width = Math.min(100, Math.round((sum / arr.length / 180) * 100)) + "%";
+      }
+      requestAnimationFrame(meterLoop);
+    }
+
+    drawDrums();
+    applyUItoDSP();
+  </script>
+</body>
+</html>
